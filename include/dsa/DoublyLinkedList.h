@@ -3,11 +3,11 @@
 using namespace std;
 struct DoublyLL
 {
-	DoublyLL* prev;
-	long double data;
-	DoublyLL* next;
+	DoublyLL* prev=NULL;
+	long double data=0;
+	DoublyLL* next=NULL;
 };
-void Display(DoublyLL* p)
+inline void Display(DoublyLL* p)
 {
 	while (p)
 	{
@@ -16,7 +16,7 @@ void Display(DoublyLL* p)
 	}
 	cout << "\n";
 }
-int Length(struct DoublyLL* p)
+inline int Length(struct DoublyLL* p)
 {
 	int len = 0;
 	while (p)
@@ -26,7 +26,7 @@ int Length(struct DoublyLL* p)
 	}
 	return len;
 }
-void Insert(struct DoublyLL* &Head, int index,long double x)
+inline void Insert(struct DoublyLL* &Head, int index,long double x)
 {
 	DoublyLL* p = Head;
 	DoublyLL* t;
@@ -40,7 +40,8 @@ void Insert(struct DoublyLL* &Head, int index,long double x)
 		t->data = x;
 		t->prev = NULL;
 		t->next = Head;
-		Head->prev = t;
+		if (Head)
+			Head->prev = t;
 		Head = t;
 	}
 	else
@@ -59,7 +60,7 @@ void Insert(struct DoublyLL* &Head, int index,long double x)
 		}
 	}
 }
-long double Delete(DoublyLL* Head, int index=0)
+inline long double Delete(DoublyLL*& Head, int index=0)
 {
 	DoublyLL* p = Head;
 	double x = -1;
@@ -89,7 +90,7 @@ long double Delete(DoublyLL* Head, int index=0)
 	return x;
 
 }
-void Reverse(DoublyLL* Head)
+inline void Reverse(DoublyLL*& Head)
 {
 	DoublyLL* p = Head;
 	struct DoublyLL* temp;

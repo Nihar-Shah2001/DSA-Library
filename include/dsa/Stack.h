@@ -8,7 +8,7 @@ struct Stack
 	long double data=0;
 	Stack* next=NULL;
 };
-void push(Stack* &st,long double x)  //Pushes into top of stack
+inline void push(Stack* &st,long double x)  //Pushes into top of stack
 {
 	Stack* t;
 	t = new Stack;
@@ -21,7 +21,7 @@ void push(Stack* &st,long double x)  //Pushes into top of stack
 		st = t;
 	}
 }
-long double pop(Stack* &st)  //deletes the top element
+inline long double pop(Stack* &st)  //deletes the top element
 {
 	Stack* t;
 	long double x = -1;
@@ -37,11 +37,11 @@ long double pop(Stack* &st)  //deletes the top element
 	}
 	return x;
 }
-long double peek(Stack* st)
+inline long double peek(Stack* st)
 {
 	return st->data;
 }
-void Display(Stack* st)
+inline void Display(Stack* st)
 {
 	Stack* p;
 	p = st;
@@ -51,7 +51,7 @@ void Display(Stack* st)
 		p = p->next;
 	}
 }
-bool isEmpty(Stack* st)
+inline bool isEmpty(Stack* st)
 {
 	if (st == NULL)
 		return true;

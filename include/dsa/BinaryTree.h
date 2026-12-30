@@ -1,11 +1,13 @@
 #pragma once
+#include <iostream>
+using namespace std;
 struct BTree
 {
 	long double data=0;
 	BTree* lchild = NULL;
 	BTree* rchild = NULL;
 };
-void BTreeInsert(BTree* &t,long double x)
+inline void BTreeInsert(BTree* &t,long double x)
 {
 	if (t==NULL)
 	{
@@ -44,7 +46,7 @@ void BTreeInsert(BTree* &t,long double x)
 		}
 	}
 }
-void Preorder(BTree* p)
+inline void Preorder(BTree* p)
 {
 	if (p)
 	{
@@ -53,7 +55,7 @@ void Preorder(BTree* p)
 		Preorder(p->rchild);
 	}
 }
-void Inorder(BTree* p)
+inline void Inorder(BTree* p)
 {
 	if (p)
 	{
@@ -62,7 +64,7 @@ void Inorder(BTree* p)
 		Inorder(p->rchild);
 	}
 }
-void Postorder(BTree* p)
+inline void Postorder(BTree* p)
 {
 	if (p)
 	{
@@ -71,7 +73,7 @@ void Postorder(BTree* p)
 		cout << p->data << " ";
 	}
 }
-bool BTreeSearch(BTree* t, long double x)
+inline bool BTreeSearch(BTree* t, long double x)
 {
 	while (t)
 	{

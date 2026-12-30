@@ -7,7 +7,7 @@ struct Queue
 	Queue* next=NULL;
 
 };
-Queue* rear(Queue* q,Queue* r)
+inline Queue* rear(Queue* q,Queue* r)
 {
 	while (q)
 	{
@@ -16,7 +16,7 @@ Queue* rear(Queue* q,Queue* r)
 	}
 	return r;
 }
-void enqueue(Queue* &q,int x)
+inline void enqueue(Queue* &q,int x)
 {
 	Queue* t;
 	Queue* r=new Queue;
@@ -36,7 +36,7 @@ void enqueue(Queue* &q,int x)
 	}
 
 }
-long double dequeue(Queue* &q)
+inline long double dequeue(Queue* &q)
 {
 	long double x = -1;
 	Queue* t;
@@ -51,7 +51,7 @@ long double dequeue(Queue* &q)
 	}
 	return x;
 }
-void Display(Queue *q)
+inline void Display(Queue *q)
 {
 	Queue* p = q;
 	while (p)
@@ -60,13 +60,13 @@ void Display(Queue *q)
 		p = p->next;
 	}
 }
-bool isEmpty(Queue* q)
+inline bool isEmpty(Queue* q)
 {
 	if (q == NULL)
 		return true;
 	else return false;
 }
-long double peek(Queue* q)
+inline long double peek(Queue* q)
 {
 	return q->data;
 }

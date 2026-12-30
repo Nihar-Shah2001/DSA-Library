@@ -4,10 +4,20 @@
 #include "Stack.h"
 #include "Matrix.h"
 using namespace std;
-void setGraph(Matrix* &m, int vertices)
+inline void setGraph(Matrix* &m, double A[], int vertices) //Sets the graph from the lower triangle of its adjacency matrix, row by row
+{
+    m->n = (vertices * (vertices + 1)) / 2;
+    delete[] m->A;
+    m->A = new double[m->n];
+    for (int k = 0; k < m->n; k++)
+        m->A[k] = A[k];
+}
+inline void setGraph(Matrix* &m, int vertices) //Reads the lower triangle of the adjacency matrix from the terminal
 {
     int k=0;
     m->n = (vertices * (vertices + 1))/2 ;
+    delete[] m->A;
+    m->A = new double[m->n];
     for (int i = 0; i < vertices; i++)
     {
         for (int j = 0; j <= i; j++)
@@ -18,7 +28,7 @@ void setGraph(Matrix* &m, int vertices)
         }
     }
 }
-void DisplayGraph(Matrix* m)
+inline void DisplayGraph(Matrix* m)
 {
     double k = (-1 + sqrt(1 + (8 * m->n))) / 2;
     for (int i = 0; i < k; i++)
@@ -33,7 +43,7 @@ void DisplayGraph(Matrix* m)
         cout << "\n";
     }
 }
-double GetGraph(Matrix* m, int i, int j)
+inline double GetGraph(Matrix* m, int i, int j)
 {
     i--;
     j--;
@@ -42,7 +52,7 @@ double GetGraph(Matrix* m, int i, int j)
     else
         return m->A[((j + 1) * j) / 2 + i];
 }
-void BFS(Matrix* m,int vertex) {
+inline void BFS(Matrix* m,int vertex) {
     Queue* Q = NULL;
     double vertices = (-1 + sqrt(1 + (8 * m->n))) / 2;
     int* visited = new int[int(vertices)] {0};
@@ -65,9 +75,10 @@ void BFS(Matrix* m,int vertex) {
     }
     cout << endl;
 }
-void DFS(Matrix* m,int vertex) 
+inline void DFS(Matrix* m,int vertex) 
 {
-    int* visited=new int[m->n] { 0 };
+    int vertices = int((-1 + sqrt(1 + (8 * m->n))) / 2);
+    int* visited = new int[vertices + 1] { 0 };
     Stack* stk = NULL;
     int u = int(vertex);
     push(stk,u);
@@ -80,8 +91,8 @@ void DFS(Matrix* m,int vertex)
             cout << u << " " << flush;
             visited[u] = 1;
 
-            for (int v = m->n - 1; v >= 0; v--) {
-                if (GetGraph(m,u,v) == 1 && visited[v] == 0) {
+            for (int v = vertices; v >= 1; v--) {
+                if (GetGraph(m,u,v) != 0 && visited[v] == 0) {
                     push(stk,v);
                 }
             }

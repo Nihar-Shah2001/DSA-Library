@@ -8,7 +8,7 @@ struct CircularLL
 	long double data;
 	CircularLL* next;
 };
-void Display(CircularLL* Head)
+inline void Display(CircularLL* Head)
 {
 	CircularLL* h = Head;
 	do
@@ -18,10 +18,12 @@ void Display(CircularLL* Head)
 	} while (h != Head);
 	cout << "\n";
 }
-int Length(CircularLL* Head)
+inline int Length(CircularLL* Head)
 {
 	CircularLL* p = Head;
 	int len = 0;
+	if (Head == NULL)
+		return 0;
 	do
 	{
 		len++;
@@ -30,7 +32,7 @@ int Length(CircularLL* Head)
 	} while (p != Head);
 	return len;
 }
-void CircularLLInsert(CircularLL* &Head,long double x,int index)
+inline void CircularLLInsert(CircularLL* &Head,long double x,int index)
 {
 	CircularLL* t;
 	CircularLL* p=Head;
@@ -65,7 +67,7 @@ void CircularLLInsert(CircularLL* &Head,long double x,int index)
 		p->next = t;
 	}
 }
-long double Delete(CircularLL* Head,int index=0)
+inline long double Delete(CircularLL* Head,int index=0)
 {
 	CircularLL* p = Head;
 	CircularLL* q;

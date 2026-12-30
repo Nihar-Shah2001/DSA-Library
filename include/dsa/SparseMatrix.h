@@ -16,7 +16,7 @@ struct Sparse
 	int num;
 	Element* ele;
 };
-void create(Sparse* s)
+inline void create(Sparse* s)
 {
 	int i;
 	cout<<"Eneter Dimensions: ";
@@ -28,7 +28,7 @@ void create(Sparse* s)
 	for (i = 0; i < s->num; i++)
 		cin >> s->ele[i].i >> s->ele[i].j >> s->ele[i].x;
 }
-void display(Sparse s)
+inline void display(Sparse s)
 {
 	int i, j, k = 0;
 
@@ -44,7 +44,7 @@ void display(Sparse s)
 		cout<<"\n";
 	}
 }
-Sparse* add(Sparse* s1, Sparse* s2)
+inline Sparse* add(Sparse* s1, Sparse* s2)
 {
 	Sparse* sum;
 	int i, j, k;

@@ -1,6 +1,7 @@
 #pragma once
 #include <stdio.h>
 #include<stdlib.h>
+#include <cmath>
 #include<iostream>
 using namespace std;
 struct Term
@@ -13,7 +14,7 @@ struct Poly
 	int n;
 	struct Term* terms;
 };
-void CreatePoly(Poly* p)
+inline void CreatePoly(Poly* p)
 {
 	int i;
 	printf("Number of terms?");
@@ -25,7 +26,7 @@ void CreatePoly(Poly* p)
 		cin >> p->terms[i].coeff >> p->terms[i].exp;
 
 }
-void DisplayPoly(Poly p)
+inline void DisplayPoly(Poly p)
 {
 	int i;
 	for (i = 0; i < p.n; i++)
@@ -33,7 +34,7 @@ void DisplayPoly(Poly p)
 		printf("%dx%d+", p.terms[i].coeff, p.terms[i].exp);
 	printf("\n");
 }
-Poly* addPoly(Poly* p1, Poly* p2)
+inline Poly* addPoly(Poly* p1, Poly* p2)
 {
 	int i, j, k;
 	struct Poly* sum;
@@ -62,7 +63,7 @@ Poly* addPoly(Poly* p1, Poly* p2)
 
 
 }
-long double EvalPoly(Poly* p,long double x)
+inline long double EvalPoly(Poly* p,long double x)
 {
 	long double val = 0;
 	for (int i = 0; i < p->n; i++)

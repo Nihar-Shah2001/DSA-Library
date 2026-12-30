@@ -1,27 +1,31 @@
 #pragma once
 #include <iostream>
+#include <cmath>
+#include <cstdio>
 using namespace std;
 struct Matrix
 {
 	int n=0;
-	double* A=new double[n];
+	double* A=nullptr;
 };
-void DSet(Matrix* &m, double A[],int size) //Do something so that size is not required
+inline void DSet(Matrix* &m, double A[],int size) //Do something so that size is not required
 {
 	m->n = size;
+	delete[] m->A;
+	m->A = new double[m->n];
 	for (int i = 0; i < size; i++)
 	{
 		m->A[i] = A[i];
 	}
 }
-double DGet(Matrix* &m, int i, int j)
+inline double DGet(Matrix* &m, int i, int j)
 {
 	if (i == j)
 		return m->A[i - 1];
 	else
 		return 0;
 }
-void DDisplay(Matrix* m)
+inline void DDisplay(Matrix* m)
 {
 	int i, j;
 	for (i = 0; i < m->n; i++)
@@ -36,24 +40,26 @@ void DDisplay(Matrix* m)
 		printf("\n");
 	}
 }
-void LowTSet(Matrix* &m, double A[], int size)
+inline void LowTSet(Matrix* &m, double A[], int size)
 {
 	int k = 0;
 	m->n = (size * (size + 1)) / 2;
-	for (int i = 0; i < size; i++)
+	delete[] m->A;
+	m->A = new double[m->n];
+	for (int i = 0; i < m->n; i++)
 	{
 		m->A[i] = A[k];
 		k++;
 	}
 }
-double LowTGet(Matrix* &m, int i, int j)
+inline double LowTGet(Matrix* &m, int i, int j)
 {
 	if (i >= j)
 		return m->A[((i) * (i - 1)) / 2 + j - 1];
 	else
 		return 0;
 }
-void LowTDisplay(Matrix* m)
+inline void LowTDisplay(Matrix* m)
 {
 	int i, j;
 	double k = (-1 + sqrt(1 + (8 * m->n))) / 2;
@@ -69,24 +75,26 @@ void LowTDisplay(Matrix* m)
 		cout << "\n";
 	}
 }
-void UpTSet(Matrix*& m, double A[], int size)
+inline void UpTSet(Matrix*& m, double A[], int size)
 {
 	int k = 0;
 	m->n = (size * (size + 1)) / 2;
+	delete[] m->A;
+	m->A = new double[m->n];
 	for (int i = 0; i < m->n; i++)
 	{
 		m->A[i] = A[k];
 		k++;
 	}
 }
-double UpTGet(Matrix*& m, int i, int j)
+inline double UpTGet(Matrix*& m, int i, int j)
 {
 	if (i >= j)
 		return m->A[((i) * (i - 1)) / 2 + j - 1];
 	else
 		return 0;
 }
-void UpTDisplay(Matrix* m)
+inline void UpTDisplay(Matrix* m)
 {
 	int i, j;
 	double k = (-1 + sqrt(1 + (8 * m->n))) / 2;

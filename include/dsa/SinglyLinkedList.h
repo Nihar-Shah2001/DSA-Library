@@ -7,7 +7,7 @@ struct LList
 	long double data=0;
 	struct LList* next=NULL;
 };
-int length(LList* p)   //Length of a Linked List
+inline int length(LList* p)   //Length of a Linked List
 {
 	int l = 0;
 	while (p)
@@ -17,7 +17,7 @@ int length(LList* p)   //Length of a Linked List
 	}
 	return l;
 }
-void LLInsert(LList*& first, long double x, int index = 0)
+inline void LLInsert(LList*& first, long double x, int index = 0)
 {
 	if (first == NULL)
 	{
@@ -47,7 +47,7 @@ void LLInsert(LList*& first, long double x, int index = 0)
 
 	}
 }
-void LLDisplay(LList* p)   //Displays a Singly Linked List
+inline void LLDisplay(LList* p)   //Displays a Singly Linked List
 {
 	while (p != NULL)
 	{
@@ -55,7 +55,7 @@ void LLDisplay(LList* p)   //Displays a Singly Linked List
 		p = p->next;
 	}
 }
-long double sum(LList* p) //returns Sum of the elements in Linked List
+inline long double sum(LList* p) //returns Sum of the elements in Linked List
 {
 	long double s = 0;
 	while (p != NULL)
@@ -65,7 +65,7 @@ long double sum(LList* p) //returns Sum of the elements in Linked List
 	}
 	return s;
 }
-LList* Max(LList* p) //RETURNS MAXIMUM ELEMENT FROM THE LINKED LIST
+inline long double Max(LList* p) //RETURNS MAXIMUM ELEMENT FROM THE LINKED LIST
 {
 	long double max = INT64_MIN;
 	while (p)
@@ -74,9 +74,9 @@ LList* Max(LList* p) //RETURNS MAXIMUM ELEMENT FROM THE LINKED LIST
 			max = p->data;
 		p = p->next;
 	}
-	return p;
+	return max;
 }
-bool LLSearch(LList* p, long double key) //Returns index position of the first occurence of element
+inline bool LLSearch(LList* p, long double key) //Returns index position of the first occurence of element
 {
 	while (p)
 	{
@@ -88,35 +88,29 @@ bool LLSearch(LList* p, long double key) //Returns index position of the first o
 	}
 	return false;
 }
-double LLDelete(LList* root, int index)
+inline long double LLDelete(LList*& root, int index) //Deletes the node at 1-based index and returns its value, -1 if out of range
 {
-	LList* q = NULL;
-	double x = -1;
-	int i;
 	if (index < 1 || index > length(root))
-		return NULL;
+		return -1;
+	LList* q = root;
+	long double x;
 	if (index == 1)
 	{
-		q = root;
-		x = root->data;
 		root = root->next;
-		delete q;
-		return x;
 	}
 	else
 	{
-		for (i = 0; i < index - 1; i++)
-		{
-			q = root;
-			root = root->next;
-		}
-		q->next = root->next;
-		x = root->data;
-		delete root;
-		return x;
+		LList* prev = root;
+		for (int i = 1; i < index - 1; i++)
+			prev = prev->next;
+		q = prev->next;
+		prev->next = q->next;
 	}
+	x = q->data;
+	delete q;
+	return x;
 }
-bool LLisSorted(LList* p)
+inline bool LLisSorted(LList* p)
 {
 	double x = 0;
 	while (p != NULL)
@@ -129,7 +123,7 @@ bool LLisSorted(LList* p)
 	return true;
 
 }
-void LLRemoveDuplicate(LList* p)
+inline void LLRemoveDuplicate(LList* p)
 {
 	LList* q = p->next;
 	while (q != NULL)
@@ -148,7 +142,7 @@ void LLRemoveDuplicate(LList* p)
 	}
 
 }
-void ReverseLL(LList* p)
+inline void ReverseLL(LList* p)
 {
 	double* A;
 	int i = 0;
@@ -169,7 +163,7 @@ void ReverseLL(LList* p)
 		i--;
 	}
 }
-void MergeLL(struct LList* p, struct LList* q)
+inline void MergeLL(struct LList* p, struct LList* q)
 {
 	struct LList* last,*third;
 	if (p->data < q->data)
