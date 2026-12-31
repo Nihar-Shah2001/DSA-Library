@@ -1,18 +1,63 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+  test:
+    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux GCC, os: ubuntu-latest, cxx: g++ }
+          - { name: Linux Clang, os: ubuntu-latest, cxx: clang++ }
+          - { name: macOS Clang, os: macos-latest, cxx: clang++ }
+    env:
+      CXX: ${{ matrix.cxx }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Build with sanitizers
+      - uses: actions/checkout@v7
+      - name: Debug build with sanitizers
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -Wall"
-          cmake --build build
-      - name: Test
-        run: ctest --test-dir build --output-on-failure
-      - name: Run demo
-        run: ./build/demo
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DDSA_WARNINGS_AS_ERRORS=ON \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
+          cmake --build build --parallel 4
+          ctest --test-dir build --output-on-failure --parallel 4
+      - name: Release build
+        run: |
+          cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release -DDSA_WARNINGS_AS_ERRORS=ON
+          cmake --build build-release --parallel 4
+          ctest --test-dir build-release --output-on-failure --parallel 4
+
+  windows:
+    name: Windows MSVC
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        run: |
+          cmake -S . -B build
+          cmake --build build --config Release --parallel 4
+          ctest --test-dir build -C Release --output-on-failure --parallel 4
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install clang-format and clang-tidy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/pip" install -r scripts/requirements-lint.txt
+          echo "$RUNNER_TEMP/lint/bin" >> "$GITHUB_PATH"
+      - run: scripts/lint.sh

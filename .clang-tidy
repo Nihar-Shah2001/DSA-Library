@@ -1,0 +1,26 @@
+# Bug-finding checks plus a few that keep the headers clean.
+#
+# Turned off:
+# - exception-escape: an uncaught exception in a test or the demo should fail it.
+# - easily-swappable-parameters: (i, j) and (index, x) are inherent to this API.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  clang-analyzer-*,
+  google-global-names-in-headers,
+  misc-definitions-in-headers,
+  misc-unused-parameters,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-*,
+  readability-braces-around-statements,
+  readability-const-return-type,
+  readability-misleading-indentation,
+  readability-non-const-parameter
+CheckOptions:
+  # Braces are optional around a body of up to two lines.
+  readability-braces-around-statements.ShortStatementLines: 3
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(include/dsa|tests)/.*'

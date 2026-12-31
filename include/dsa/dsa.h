@@ -1,12 +1,18 @@
 #pragma once
 // Includes every data structure in the library.
-#include "SinglyLinkedList.h"
-#include "DoublyLinkedList.h"
-#include "CircularLL.h"
-#include "Stack.h"
-#include "Queue.h"
-#include "BinaryTree.h"
-#include "Matrix.h"
-#include "Graphs.h"
-#include "Polynomial.h"
-#include "SparseMatrix.h"
+
+// Linear structures
+#include "linear/CircularLinkedList.h"
+#include "linear/DoublyLinkedList.h"
+#include "linear/Queue.h"
+#include "linear/SinglyLinkedList.h"
+#include "linear/Stack.h"
+
+// Non-linear structures
+#include "nonlinear/BinarySearchTree.h"
+#include "nonlinear/Graph.h"
+
+// Matrices and polynomials
+#include "math/Matrix.h"
+#include "math/Polynomial.h"
+#include "math/SparseMatrix.h"
