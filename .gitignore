@@ -1,3 +1,11 @@
-build/
-.vs/
+# Build output
+build*/
+.venv/
 *.o
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+.cache/
+.DS_Store
